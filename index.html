@@ -1,0 +1,290 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>SAAD Centro de Cópias</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Michroma&display=swap">
+<style>
+/* Layout: terracotta hero with logo tile, then price lists in two columns, then contact. */
+:root {
+  --bg: #FBF9F7;
+  --surface: #FFFFFF;
+  --fg: #2B2A2A;
+  --muted: #5E5A57;
+  --line: #E3DED9;
+  --terracotta: #B4532A;
+  --orange: #E8800F;
+  --grey: #CFCBC8;
+  --hero-bg: #B4532A;
+  --hero-fg: #FFFFFF;
+  --accent-text: #B4532A;
+  --chip-bg: #E8800F;
+  --chip-fg: #2B2A2A;
+  --ok: #1E7A3C;
+  --font-display: 'Michroma', 'Arial Black', sans-serif;
+  --font-body: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1C1A19;
+    --surface: #262322;
+    --fg: #F3EFEC;
+    --muted: #BDB6B1;
+    --line: #3B3735;
+    --hero-bg: #8A3E1D;
+    --accent-text: #F0A24D;
+    --ok: #6FD08C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1C1A19;
+  --surface: #262322;
+  --fg: #F3EFEC;
+  --muted: #BDB6B1;
+  --line: #3B3735;
+  --hero-bg: #8A3E1D;
+  --accent-text: #F0A24D;
+  --ok: #6FD08C;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+/* Hero band runs edge to edge, so it escapes the body gutter. */
+.hero {
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding: calc(env(safe-area-inset-top, 0px) + 28px) max(16px, env(safe-area-inset-left, 0px)) 56px;
+}
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 40px; }
+.brand { font-family: var(--font-display); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; }
+.nav { display: flex; gap: 20px; font-weight: 600; }
+.nav a { text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+.nav a:hover { border-bottom-color: var(--orange); }
+
+.hero-grid { display: flex; gap: 48px; align-items: center; flex-wrap: wrap; }
+.hero-text { flex: 1 1 380px; min-width: 0; }
+.hero h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 5vw, 40px); line-height: 1.25; margin: 0 0 20px; text-wrap: balance; }
+.hero p { font-size: 20px; margin: 0 0 28px; max-width: 34em; }
+.actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.btn { display: inline-block; font-weight: 700; font-size: 19px; text-decoration: none; padding: 14px 24px; border-radius: 6px; min-height: 48px; }
+.btn-primary { background: var(--orange); color: #2B2A2A; }
+.btn-primary:hover { background: #F59A33; }
+.btn-ghost { border: 2px solid #FFFFFF; color: #FFFFFF; }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+.status { margin-top: 24px; display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; }
+.dot { width: 11px; height: 11px; border-radius: 50%; background: #FFFFFF; display: inline-block; }
+.logo-tile { flex: 0 1 300px; background: #FFFFFF; border-radius: 10px; padding: 22px 26px; }
+.logo-tile svg { display: block; width: 100%; height: auto; max-width: 100%; }
+
+section { padding: 56px 0 8px; }
+h2 { font-family: var(--font-display); font-weight: 400; font-size: 20px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 8px; }
+.lead { color: var(--muted); margin: 0 0 32px; max-width: 38em; }
+
+.prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; }
+.group { min-width: 0; }
+.group h3 { font-family: var(--font-display); font-weight: 400; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); margin: 0 0 6px; padding-bottom: 10px; border-bottom: 3px solid var(--orange); }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.row .label { min-width: 0; }
+.chip { flex: none; background: var(--chip-bg); color: var(--chip-fg); font-weight: 700; padding: 2px 12px; border-radius: 4px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.note { color: var(--muted); font-size: 16px; padding: 10px 0 2px; margin: 0; }
+.plain { padding: 12px 0; margin: 0; }
+
+.contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 56px; }
+.item { min-width: 0; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.item .k { font-family: var(--font-display); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-text); margin: 0 0 8px; }
+.item .v { font-size: 24px; font-weight: 700; line-height: 1.25; margin: 0; overflow-wrap: anywhere; }
+.item .s { color: var(--muted); font-size: 16px; margin: 6px 0 0; }
+.item .tools { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.small-btn { font: inherit; font-weight: 600; font-size: 16px; background: transparent; color: var(--fg); border: 2px solid var(--line); border-radius: 6px; padding: 6px 14px; min-height: 40px; cursor: pointer; text-decoration: none; display: inline-block; }
+.small-btn:hover { border-color: var(--orange); }
+
+footer { margin-top: 56px; padding: 24px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 16px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 720px) {
+  .prices, .contact { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid { gap: 32px; }
+  .logo-tile { flex-basis: 100%; max-width: 320px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="#topo">SAAD Centro de Cópias</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#precos">Preços</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+    <div class="hero-grid" id="topo">
+      <div class="hero-text">
+        <h1>Cópias, impressão, fotografia e internet num só lugar</h1>
+        <p>Na Amadora, no Centro Comercial Babilónia. Também vendemos e reparamos telemóveis.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://wa.me/351920496641">Falar no WhatsApp</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Centro+Comercial+Babil%C3%B3nia+Amadora">Como chegar</a>
+        </div>
+        <div class="status" role="status"><span class="dot" aria-hidden="true"></span><span id="estado">Aberto todos os dias, das 9:00 às 21:00</span></div>
+      </div>
+      <div class="logo-tile">
+        <svg viewBox="0 0 400 500" role="img" aria-label="SAAD Centro de Cópias">
+          <defs><path id="arcSite" d="M 75 290 A 125 125 0 0 1 325 290"></path></defs>
+          <text x="200" y="100" text-anchor="middle" font-family="Michroma, 'Arial Black', sans-serif" font-size="96" fill="#2B2A2A" textLength="360" lengthAdjust="spacingAndGlyphs">SAAD</text>
+          <circle cx="200" cy="290" r="100" fill="#FFFFFF" stroke="#E8800F" stroke-width="22"></circle>
+          <text font-family="Michroma, 'Arial Black', sans-serif" font-size="27" fill="#2B2A2A" letter-spacing="5"><textPath href="#arcSite" startOffset="50%" text-anchor="middle">CENTRO DE</textPath></text>
+          <g transform="translate(200 286)">
+            <polygon points="-48,34 10,20 52,38 -6,56" fill="#CFCBC8" stroke="#2B2A2A" stroke-width="3" stroke-linejoin="round"></polygon>
+            <polygon points="-48,26 10,12 52,30 -6,48" fill="#FFFFFF" stroke="#2B2A2A" stroke-width="3" stroke-linejoin="round"></polygon>
+            <polygon points="-48,18 10,4 52,22 -6,40" fill="#FFFFFF" stroke="#2B2A2A" stroke-width="3" stroke-linejoin="round"></polygon>
+            <polygon points="-62,-38 -12,-60 10,-46 -40,-24" fill="#FFFFFF" stroke="#2B2A2A" stroke-width="3" stroke-linejoin="round"></polygon>
+            <polygon points="14,-40 56,-34 40,-14 -2,-20" fill="#E8800F" stroke="#2B2A2A" stroke-width="3" stroke-linejoin="round"></polygon>
+          </g>
+          <text x="200" y="478" text-anchor="middle" font-family="Michroma, 'Arial Black', sans-serif" font-size="84" fill="#2B2A2A" textLength="360" lengthAdjust="spacingAndGlyphs">CÓPIAS</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="precos">
+    <h2>Preços</h2>
+    <p class="lead">Preços finais por unidade, com IVA incluído.</p>
+    <div class="prices">
+
+      <div class="group">
+        <h3>Cópias e impressão</h3>
+        <div class="row"><span class="label">Preto e branco</span><span class="chip">0,20 €</span></div>
+        <div class="row"><span class="label">Cor</span><span class="chip">0,50 €</span></div>
+        <p class="note">O preço é o mesmo para cópia e para impressão.</p>
+        <div class="row"><span class="label">Digitalização</span><span class="chip">0,40 €</span></div>
+      </div>
+
+      <div class="group">
+        <h3>Currículo (CV)</h3>
+        <div class="row"><span class="label">Criação de CV</span><span class="chip">8,00 €</span></div>
+        <div class="row"><span class="label">Edição de CV</span><span class="chip">5,00 €</span></div>
+      </div>
+
+      <div class="group">
+        <h3>Fotografia</h3>
+        <div class="row"><span class="label">Fotos tipo passe (5 fotos)</span><span class="chip">5,00 €</span></div>
+        <p class="note">Mínimo de 5 fotos, sempre em múltiplos de 5: 5, 10, 15…</p>
+        <div class="row"><span class="label">Papel fotográfico A6</span><span class="chip">1,00 €</span></div>
+        <div class="row"><span class="label">Papel fotográfico A5</span><span class="chip">2,00 €</span></div>
+        <div class="row"><span class="label">Papel fotográfico A4</span><span class="chip">4,00 €</span></div>
+        <div class="row"><span class="label">Papel fotográfico A3</span><span class="chip">8,00 €</span></div>
+      </div>
+
+      <div class="group">
+        <h3>Internet</h3>
+        <div class="row"><span class="label">1 a 15 minutos</span><span class="chip">1,00 €</span></div>
+        <div class="row"><span class="label">15 a 30 minutos</span><span class="chip">1,50 €</span></div>
+        <div class="row"><span class="label">30 minutos a 1 hora</span><span class="chip">2,00 €</span></div>
+        <h3 style="margin-top: 40px">Telemóveis</h3>
+        <p class="plain">Venda e reparação de telemóveis. Fale connosco no WhatsApp ou venha à loja.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto e horário</h2>
+    <p class="lead">Não precisa de marcar. Venha à loja quando quiser.</p>
+    <div class="contact">
+
+      <div class="item">
+        <p class="k">Telefone e WhatsApp</p>
+        <p class="v" id="tel">+351 920 496 641</p>
+        <div class="tools">
+          <a class="small-btn" href="https://wa.me/351920496641">Abrir WhatsApp</a>
+          <button class="small-btn" type="button" id="copy-tel" data-target="tel">Copiar número</button>
+        </div>
+      </div>
+
+      <div class="item">
+        <p class="k">E-mail</p>
+        <p class="v" id="mail">saadcopias@gmail.com</p>
+        <div class="tools">
+          <button class="small-btn" type="button" id="copy-mail" data-target="mail">Copiar e-mail</button>
+        </div>
+      </div>
+
+      <div class="item">
+        <p class="k">Morada</p>
+        <p class="v" id="morada">Loja 47, Centro Comercial Babilónia</p>
+        <p class="s">Praça Padre Eduardo Ferreira do Amaral 6/7/8, 2700-633 Amadora</p>
+        <div class="tools">
+          <a class="small-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Centro+Comercial+Babil%C3%B3nia+Amadora">Ver no mapa</a>
+        </div>
+      </div>
+
+      <div class="item">
+        <p class="k">Horário</p>
+        <p class="v">Todos os dias, 9:00 – 21:00</p>
+        <p class="s">De segunda-feira a domingo.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <span>SAAD Centro de Cópias &amp; Mobile Center</span>
+    <span>Loja 47 · C. C. Babilónia · Amadora</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  // Estado "aberto agora", pela hora de Lisboa.
+  try {
+    var parts = new Intl.DateTimeFormat('pt-PT', { timeZone: 'Europe/Lisbon', hour: 'numeric', hour12: false }).formatToParts(new Date());
+    var h = 0;
+    for (var i = 0; i < parts.length; i++) { if (parts[i].type === 'hour') { h = parseInt(parts[i].value, 10) % 24; } }
+    var el = document.getElementById('estado');
+    if (el) {
+      el.textContent = (h >= 9 && h < 21) ? 'Aberto agora, fecha às 21:00' : 'Fechado agora, abre às 9:00';
+    }
+  } catch (e) {}
+
+  // Botões de copiar, com seleção do texto se a área de transferência estiver bloqueada.
+  var buttons = document.querySelectorAll('[data-target]');
+  Array.prototype.forEach.call(buttons, function (btn) {
+    btn.addEventListener('click', function () {
+      var node = document.getElementById(btn.getAttribute('data-target'));
+      if (!node) { return; }
+      var original = btn.textContent;
+      function done(msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = original; }, 1800); }
+      function select() {
+        try {
+          var r = document.createRange(); r.selectNodeContents(node);
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        } catch (e) {}
+        done('Selecionado');
+      }
+      try {
+        navigator.clipboard.writeText(node.textContent.trim()).then(function () { done('Copiado'); }, select);
+      } catch (e) { select(); }
+    });
+  });
+})();
+</script>
+
+</body></html>
